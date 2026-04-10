@@ -17,6 +17,7 @@ HealthDriver lets a patient tap one button during a crisis, speak their symptoms
 1. Transcribes their voice note (OpenAI Whisper)
 2. Structures it into a standardized medical JSON payload (GPT-4o-mini)
 3. Dispatches it to the hospital triage desk via SMS — **before the patient arrives**
+4. Opens **GPS navigation** to guide the patient to the nearest partner hospital
 
 The hospital team has a complete pre-arrival brief waiting. Zero paperwork. Zero delay.
 
@@ -36,8 +37,9 @@ The hospital team has a complete pre-arrival brief waiting. Zero paperwork. Zero
         ▼
 [GPT-4o-mini]        →  Structured JSON Payload
         │
-        ▼
-[SMS Dispatch]       →  Hospital Triage Desk
+        ├──→  [SMS Dispatch]       →  Hospital Triage Desk
+        │
+        └──→  [GPS Navigation]     →  Google Maps / Apple Maps
 ```
 
 ---
@@ -50,6 +52,7 @@ The hospital team has a complete pre-arrival brief waiting. Zero paperwork. Zero
 | Audio Recording | expo-av | Voice note capture |
 | Transcription | OpenAI Whisper-1 | Speech → text |
 | AI Structuring | GPT-4o-mini | Text → medical JSON |
+| Navigation | Linking API + Google Maps | GPS turn-by-turn directions |
 | State Management | React Context + useReducer | Lightweight global state |
 | UI | expo-linear-gradient + Animated API | Premium dark UI with animations |
 | SMS Dispatch | Africa's Talking / Termii | Hospital notification (roadmap) |
@@ -65,8 +68,8 @@ The hospital team has a complete pre-arrival brief waiting. Zero paperwork. Zero
 
 ### Install
 ```bash
-git clone https://github.com/YOUR_USERNAME/healthdriver.git
-cd healthdriver
+git clone https://github.com/Anthonyslav1/Health-Driver.git
+cd Health-Driver
 npm install
 ```
 
@@ -99,7 +102,7 @@ healthdriver/
 │   ├── screens/
 │   │   ├── DashboardScreen.js      # Screen 1: Patient profile + pulsing record button
 │   │   ├── ProcessingScreen.js     # Screen 2: AI scribe loading (4-step progress)
-│   │   └── DispatchScreen.js       # Screen 3: JSON payload confirmation + stats
+│   │   └── DispatchScreen.js       # Screen 3: JSON payload + GPS navigation
 │   └── utils/
 │       └── api.js                  # OpenAI Whisper + GPT-4o-mini pipeline
 ```
@@ -127,13 +130,14 @@ healthdriver/
 - Voice recording with expo-av
 - Whisper transcription + GPT-4o-mini structuring
 - Mock SMS dispatch with beautiful JSON payload display
+- GPS navigation to partner hospital (Google Maps / Apple Maps)
 - Minimum recording duration enforcement
 - Animated premium dark UI
 
 ### 🔜 v1.1 — Post-Hackathon
 - Real SMS via Africa's Talking / Termii
 - Live patient GPS coordinates in payload
-- Multi-hospital selection
+- Multi-hospital selection with nearest-hospital routing
 
 ### 🔭 Future
 - EHR/EMR integration for auto-filled patient history

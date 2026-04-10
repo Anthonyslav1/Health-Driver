@@ -98,5 +98,8 @@ export const HOSPITAL = {
   name: 'St. Nicholas Hospital',
   department: 'Triage Desk',
   phone: '+234 1 270 6000',
+  address: '57 Campbell St, Lagos Island, Lagos',
+  latitude: 6.4541,
+  longitude: 3.3947,
   eta_minutes: 15,
 };

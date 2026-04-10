@@ -8,6 +8,7 @@ import {
   Animated,
   Easing,
   Platform,
+  Linking,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -124,6 +125,21 @@ export default function DispatchScreen() {
 
   function handleReset() {
     dispatch({ type: 'RESET' });
+  }
+
+  function openNavigation() {
+    const { latitude, longitude, name } = hospital;
+    const label = encodeURIComponent(name);
+    const url = Platform.select({
+      ios: `maps:0,0?q=${label}@${latitude},${longitude}`,
+      android: `google.navigation:q=${latitude},${longitude}`,
+    });
+    Linking.openURL(url).catch(() => {
+      // Fallback to Google Maps web if native app unavailable
+      Linking.openURL(
+        `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}&destination_place_id=${label}`
+      );
+    });
   }
 
   function getSeverityColor(severity) {
@@ -344,6 +360,27 @@ export default function DispatchScreen() {
             </LinearGradient>
           </Animated.View>
         )}
+
+        {/* Navigate to Hospital button */}
+        <Animated.View style={[styles.buttonArea, { opacity: buttonFade }]}>
+          <TouchableOpacity
+            onPress={openNavigation}
+            activeOpacity={0.8}
+            style={styles.navigateButton}
+          >
+            <LinearGradient
+              colors={['#065F46', '#047857']}
+              style={styles.navigateGradient}
+            >
+              <Ionicons name="navigate" size={22} color="#FFF" />
+              <View style={styles.navigateTextArea}>
+                <Text style={styles.navigateText}>Navigate to Hospital</Text>
+                <Text style={styles.navigateAddress}>{hospital.address}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="rgba(255,255,255,0.6)" />
+            </LinearGradient>
+          </TouchableOpacity>
+        </Animated.View>
 
         {/* Reset button */}
         <Animated.View style={[styles.buttonArea, { opacity: buttonFade }]}>
@@ -672,5 +709,32 @@ const styles = StyleSheet.create({
     color: COLORS.textPrimary,
     fontSize: 16,
     fontWeight: '600',
+  },
+  navigateButton: {
+    borderRadius: RADIUS.lg,
+    overflow: 'hidden',
+    borderWidth: 1.5,
+    borderColor: COLORS.success,
+    marginBottom: SPACING.sm,
+  },
+  navigateGradient: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 16,
+    paddingHorizontal: SPACING.lg,
+    gap: 14,
+  },
+  navigateTextArea: {
+    flex: 1,
+  },
+  navigateText: {
+    color: '#FFF',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  navigateAddress: {
+    color: 'rgba(255,255,255,0.6)',
+    fontSize: 12,
+    marginTop: 2,
   },
 });
